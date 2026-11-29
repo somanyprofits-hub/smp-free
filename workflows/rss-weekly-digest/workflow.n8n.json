@@ -49,7 +49,8 @@
       ],
       "parameters": {
         "jsCode": "// Keep only items published in the last 7 days.\nconst weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;\nreturn $input.all().filter(item => {\n  const date = new Date(item.json.isoDate || item.json.pubDate || 0).getTime();\n  return date >= weekAgo;\n});"
-      }
+      },
+      "alwaysOutputData": true
     },
     {
       "id": "n4",
@@ -62,7 +63,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "// Build one HTML email from all items.\nconst items = $input.all();\nconst esc = s => String(s || '').replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst list = items.map(i => `<li><a href=\"${esc(i.json.link)}\">${esc(i.json.title)}</a><br>${esc((i.json.contentSnippet || '').slice(0, 200))}</li>`).join('');\nconst html = items.length\n  ? `<h2>This week: ${items.length} new posts</h2><ul>${list}</ul>`\n  : '<p>No new posts this week.</p>';\nreturn [{ json: { subject: `Weekly digest: ${items.length} new posts`, html } }];"
+        "jsCode": "// Build one HTML email from all items.\n// Skip the empty item that \"Always Output Data\" sends in a week without posts.\nconst items = $input.all().filter(i => i.json.title || i.json.link);\nconst esc = s => String(s || '').replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst list = items.map(i => `<li><a href=\"${esc(i.json.link)}\">${esc(i.json.title)}</a><br>${esc((i.json.contentSnippet || '').slice(0, 200))}</li>`).join('');\nconst html = items.length\n  ? `<h2>This week: ${items.length} new posts</h2><ul>${list}</ul>`\n  : '<p>No new posts this week.</p>';\nreturn [{ json: { subject: `Weekly digest: ${items.length} new posts`, html } }];"
       }
     },
     {
@@ -98,7 +99,7 @@
         -320
       ],
       "parameters": {
-        "content": "## Setup\n1. Replace the feed URL in **Read RSS feed**.\n2. Add your SMTP credentials in **Send digest** and set your own addresses.\n3. Run once with *Execute workflow*, then activate.",
+        "content": "## Setup\n1. Replace the feed URL in **Read RSS feed**.\n2. Add your SMTP credentials in **Send digest** and set your own addresses.\n3. Run once with *Execute workflow*, then publish.",
         "width": 380,
         "height": 260
       }
