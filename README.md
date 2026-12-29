@@ -7,7 +7,9 @@ This repo is updated automatically from the catalog. Questions or ideas: mario@s
 
 | Name | What it does | Folder |
 |---|---|---|
+| [Content Repurposer](https://somanyprofits.com/skills/content-repurposer/) | Turn one video, article or podcast into a thread, LinkedIn post, carousel, short script and blurb | [`skills/content-repurposer`](skills/content-repurposer) |
 | [Hook Generator](https://somanyprofits.com/skills/hook-generator/) | Write 12 honest, scroll-stopping hooks for videos, posts and emails in 6 proven patterns | [`skills/hook-generator`](skills/hook-generator) |
+| [YouTube Script Builder](https://somanyprofits.com/skills/youtube-script-builder/) | Turn a video topic into a ready-to-record YouTube script with hooks, sections and B-roll notes | [`skills/youtube-script-builder`](skills/youtube-script-builder) |
 
 ## n8n workflows
 
